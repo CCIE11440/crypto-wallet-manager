@@ -34,14 +34,14 @@
 
 ## 裝置型號下拉選單
 
-新增／編輯錢包與類別時，「裝置」欄位用分組下拉選單（optgroup），不要自由打字；選到「其他／自訂」才出現文字輸入框。清單（2026 年現行陣容）：
+新增／編輯錢包與類別時，「裝置」欄位用分組下拉選單（optgroup），把已知市售品牌盡量全列，不要自由打字；清單最後一項固定是「Others（自填）」，選到它才出現文字輸入框。清單（2026 年現行陣容）：
 【Ledger】Stax、Flex、Nano Gen5、Nano X、Nano S Plus、Nano S（舊款）
 【Trezor】Safe 7、Safe 5、Safe 3、Model T（舊款）、Model One（舊款）
-【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、OneKey Pro、Cypherock X1、BitBox02 Nova、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、KeepKey、D'CENT Biometric
-【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App
-【交易所】Kraken、Binance、Coinbase、OKX、其他交易所
-【其他】其他／自訂
-既有裝置字串不在清單內時，編輯時自動歸「其他／自訂」並帶入原字串，不得遺失。
+【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、SecuX W20、OneKey Pro、OneKey Classic、Cypherock X1、BitBox02 Nova、BitBox02、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、Blockstream Jade（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、CoolWallet S、KeepKey、D'CENT Biometric、Foundation Passport、Arculus、Bitkey、imKey Pro、BC Vault、Ballet Real
+【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App、Zerion、Tonkeeper、Leather、Jupiter Wallet、Enkrypt、Taho、Frame
+【交易所】Kraken、Binance、Coinbase、OKX、Bybit、Bitget、KuCoin、Gate.io、MEXC、HTX、Bitstamp、Gemini、Crypto.com、Bitfinex、Upbit、MAX、BitoPro、ACE
+【其他】Others（自填）
+既有裝置字串不在清單內時，編輯時自動歸 Others 並帶入原字串，不得遺失。
 
 ## 介面
 - 繁體中文，手機優先、響應式，深淺色模式都要可讀

@@ -86,13 +86,13 @@
 
 ## 8. 裝置型號下拉選單（新增／編輯錢包與類別時）
 
-「裝置」欄位必須是分組下拉選單（optgroup），不讓使用者自由打字（選到「其他／自訂」才出現文字輸入框）。清單依 2026 年現行市售陣容查證，部署者可增減，但不可改回自由輸入：
+「裝置」欄位必須是分組下拉選單（optgroup），把已知市售品牌盡量全列，不讓使用者自由打字；清單最後一項固定是「Others（自填）」，選到它才出現文字輸入框，不在清單中的品牌讓使用者自己填。清單依 2026 年現行市售陣容查證，部署者可增減，但不可改回自由輸入、不可拿掉 Others：
 
 - 【Ledger】Ledger Stax、Ledger Flex、Ledger Nano Gen5、Ledger Nano X、Ledger Nano S Plus、Ledger Nano S（舊款）
 - 【Trezor】Trezor Safe 7、Trezor Safe 5、Trezor Safe 3、Trezor Model T（舊款）、Trezor Model One（舊款）
-- 【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、OneKey Pro、Cypherock X1、BitBox02 Nova、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、KeepKey、D'CENT Biometric
-- 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App
-- 【交易所】Kraken、Binance、Coinbase、OKX、其他交易所
-- 【其他】其他／自訂
+- 【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、SecuX W20、OneKey Pro、OneKey Classic、Cypherock X1、BitBox02 Nova、BitBox02、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、Blockstream Jade（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、CoolWallet S、KeepKey、D'CENT Biometric、Foundation Passport、Arculus、Bitkey、imKey Pro、BC Vault、Ballet Real
+- 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App、Zerion、Tonkeeper、Leather、Jupiter Wallet、Enkrypt、Taho、Frame
+- 【交易所】Kraken、Binance、Coinbase、OKX、Bybit、Bitget、KuCoin、Gate.io、MEXC、HTX、Bitstamp、Gemini、Crypto.com、Bitfinex、Upbit、MAX、BitoPro、ACE
+- 【其他】Others（自填）
 
-既有資料的裝置字串若不在清單內，編輯時自動歸「其他／自訂」並帶入原字串，不得遺失。
+既有資料的裝置字串若不在清單內，編輯時自動歸 Others 並帶入原字串，不得遺失。
