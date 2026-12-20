@@ -1,6 +1,6 @@
 # 加密貨幣錢包管理系統 — 部署包
 
-> 版本 v1.3（頁尾品牌列定版：logo 圖＋品牌名 hyperlink、小字次要色、不顯示 URL 原文；GUI 設計規格見 SPEC.md 第 5、6 節）
+> 版本 v1.4（設計定版回到原版專業風格：淺色、緊湊、高資訊密度，規格見 SPEC.md 第 5 節；頁尾品牌列見第 6 節；DEMO 資料擴充：冷錢包／Hot Wallet／Soft Wallet／交易所 × BTC／ETH／SOL／BNB 四鏈）
 
 ## 這包是什麼
 
