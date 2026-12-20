@@ -32,6 +32,17 @@
 - 圓餅圖用標準多色色票；圖例緊貼圖表，名稱＋百分比＋金額對齊
 - 分頁籤簡潔（選中態底線或填色）；按鈕小而明確、圓角小；表單欄位全寬、標籤在上方；手機單欄緊湊排列
 
+## 裝置型號下拉選單
+
+新增／編輯錢包與類別時，「裝置」欄位用分組下拉選單（optgroup），不要自由打字；選到「其他／自訂」才出現文字輸入框。清單（2026 年現行陣容）：
+【Ledger】Stax、Flex、Nano Gen5、Nano X、Nano S Plus、Nano S（舊款）
+【Trezor】Safe 7、Safe 5、Safe 3、Model T（舊款）、Model One（舊款）
+【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、OneKey Pro、Cypherock X1、BitBox02 Nova、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、KeepKey、D'CENT Biometric
+【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet
+【交易所】Kraken、Binance、Coinbase、OKX、其他交易所
+【其他】其他／自訂
+既有裝置字串不在清單內時，編輯時自動歸「其他／自訂」並帶入原字串，不得遺失。
+
 ## 介面
 - 繁體中文，手機優先、響應式，深淺色模式都要可讀
 - 頁尾固定一列品牌欄位（「內建官網廣告」）：**logo 圖＋品牌名 hyperlink 一組**，缺一不可，必須 **embedded 寫死在版型模板（template）裡**，每一頁都自動帶上，不可做成可被刪除的資料欄位、不可省略、不可只放文字（之後我可以要求改成自己的品牌與 logo）：
