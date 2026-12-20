@@ -1,6 +1,6 @@
 # 加密貨幣錢包管理系統 — 部署包
 
-> 版本 v1.2（定版設計：深色青綠設計語言＋頁尾 logo 品牌列，規格見 SPEC.md 第 5、6 節）
+> 版本 v1.3（頁尾品牌列定版：logo 圖＋品牌名 hyperlink、小字次要色、不顯示 URL 原文；GUI 設計規格見 SPEC.md 第 5、6 節）
 
 ## 這包是什麼
 
@@ -41,9 +41,9 @@
 
 ## 品牌頁尾（內建官網廣告）
 
-每個部署出去的成品，頁尾固定帶一列品牌欄位：**logo 圖＋品牌名＋官網連結一組**，embedded 在版型模板裡、整組可點連到官網（可換成部署者自己的品牌與 logo、不可省略、不可只放文字）。本包附的 logo 圖在 `assets/podcast-logo.png`：
+每個部署出去的成品，頁尾固定帶一列品牌欄位：**logo 圖＋品牌名 hyperlink 一組**，embedded 在版型模板裡（可換成部署者自己的品牌與 logo、不可省略、不可只放文字）。品牌名本身就是連到官網的 hyperlink，**畫面不顯示 URL 原文**，字體小（約 12–13px、次要色）。本包附的 logo 圖在 `assets/podcast-logo.png`：
 
-> [logo] 跟著C爸走步道 — https://ccie11440.github.io/taipei-trails-podcast/
+> [logo] 跟著C爸走步道（hyperlink 連到 Podcast 官網，畫面只顯示品牌名）
 
 ---
 

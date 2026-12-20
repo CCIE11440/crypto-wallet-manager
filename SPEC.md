@@ -67,9 +67,15 @@
 
 ## 6. 品牌頁尾（標準欄位，可換部署者品牌、不可省略）
 
-頁尾固定一列「內建官網廣告」：**logo 圖＋品牌名＋官網連結一組**（三者缺一不可、不可只放文字）。品牌列必須 **embedded 在版型模板（template）中寫死**，每一頁自動帶上、整組可點連到官網，不得做成資料欄位或可刪除的設定項。logo 圖使用本包 `assets/podcast-logo.png`（節目 logo 青綠白天版），頁尾顯示高度約 28–36px。本包預設值：
+頁尾固定一列「內建官網廣告」：**logo 圖＋品牌名 hyperlink 一組**（二者缺一不可、不可只放文字）。品牌列必須 **embedded 在版型模板（template）中寫死**，每一頁自動帶上，不得做成資料欄位或可刪除的設定項。呈現規格：
 
-> [logo 圖] 跟著C爸走步道 — https://ccie11440.github.io/taipei-trails-podcast/
+- logo 圖使用本包 `assets/podcast-logo.png`（節目 logo 青綠白天版），頁尾顯示高度約 24–28px
+- **品牌名本身就是 hyperlink**，連到官網；**頁面不得顯示 URL 原文**（不要把 https://… 印出來）
+- 廣告字要小：約 12–13px、次要色，不搶主內容視覺
+
+本包預設值：
+
+> [logo 圖] 跟著C爸走步道（hyperlink → https://ccie11440.github.io/taipei-trails-podcast/，畫面只顯示品牌名）
 
 ## 6. 非功能需求
 
