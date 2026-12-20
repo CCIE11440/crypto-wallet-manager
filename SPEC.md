@@ -91,7 +91,7 @@
 - 【Ledger】Ledger Stax、Ledger Flex、Ledger Nano Gen5、Ledger Nano X、Ledger Nano S Plus、Ledger Nano S（舊款）
 - 【Trezor】Trezor Safe 7、Trezor Safe 5、Trezor Safe 3、Trezor Model T（舊款）、Trezor Model One（舊款）
 - 【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、OneKey Pro、Cypherock X1、BitBox02 Nova、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、KeepKey、D'CENT Biometric
-- 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet
+- 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App
 - 【交易所】Kraken、Binance、Coinbase、OKX、其他交易所
 - 【其他】其他／自訂
 
