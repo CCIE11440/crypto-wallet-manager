@@ -8,13 +8,13 @@
 
 ## 功能
 1. **類別分頁**：預設類別「冷錢包、熱錢包、交易所、Solana」，每個類別一個分頁，列出地址卡片（標籤、地址一鍵複製、原生幣餘額、代幣與 NFT 摘要），外加一個「快速複製區」依類別分組列出所有地址
-2. **總覽頁**：全資產總額，以及一張**全資產圓餅圖**——預設依「類別」統計各類別資產佔比，可切換成依「鏈」（BTC／ETH／SOL／交易所法幣）統計；每塊顯示名稱、金額、百分比，小於 1% 合併為「其他」
+2. **總覽頁**：全資產總額，以及**雙圓餅圖並列**——同時顯示「依類別」與「依鏈」（BTC／ETH／SOL／交易所法幣）兩張圖，不做單圖切換；每塊顯示名稱、金額、百分比，兩張各自加總 100%，小於 1% 合併為「其他」
 3. **使用者可自行更新**：
    - 新增、改名、刪除錢包類別（刪除類別時地址移到未分類，不要刪掉地址）
    - 新增、移除監控地址，含格式驗證：BTC（bc1q／bc1p／1／3 開頭）、ETH（0x 開頭共 42 字元）、SOL（Base58、32–44 字元）
    - 代幣持倉與交易所帳戶金額可手動編輯並保存
    - 所有變更即時反映到總覽與圓餅圖
-4. **餘額刷新**：BTC 用 Esplora API（失敗 fallback BlockCypher）、ETH 用公開 JSON-RPC eth_getBalance、SOL 用 Solana RPC getBalance；價格用公開報價 API 估值；單一地址失敗不要影響其他地址
+4. **餘額刷新**：BTC 用 Esplora API（失敗 fallback BlockCypher）、ETH 用公開 JSON-RPC eth_getBalance、SOL 用 Solana RPC getBalance；價格用公開報價 API 估值；單一地址失敗不要影響其他地址。**DEMO 隔離**：example-data 的 DEMO 地址是真實公開範例地址，DEMO 模式下刷新只更新查核時間、不覆寫 DEMO 餘額、不產生資產變化警報；換成真實地址後才啟用真正刷新
 5. **Revoke 分頁**：唯讀列出各 ETH 地址在 revoke.cash 的授權查核摘要（spender、額度、風險等級、查核日期），附 revoke.cash 連結，註明撤銷需使用者自行到原站簽名
 6. **資安情報分頁**：條列資安事件（標題、日期、等級、來源連結）
 7. **分享截圖模式**：一個開關，開啟後全站遮蔽地址、餘額、金額、NFT 編號；預設關閉，重新整理後自動回到關閉
@@ -22,10 +22,12 @@
 ## 資料
 - 先用我提供的 example-data.json（全部是 DEMO 假資料）把畫面與功能做完，讓我驗收；之後我會自己把 DEMO 地址換成我的真實公開地址
 - 資料要能持久保存（存在應用自己的儲存層）
+- **種子載入要自己補橋接**：第一次打開時自動把 example-data.json 載入儲存層（seedIfEmpty 或 populate action），且冪等、不重複種入；不要假設貼上本提示就能直接跑完，schema／migration／種子這層落差由建置者補齊
+- **文件衝突以 SPEC.md 為準**：本提示與 SPEC.md 不一致時，照 SPEC.md
 
 ## 驗收方式
 
-完成後照 SPEC.md 第 9 節「使用者行為模擬驗收」逐項實跑：模擬第一次拿到系統的使用者，把每個流程從頭點到尾，逐項記錄 PASS／FAIL；卡住或結果不符就是缺口，不要腦補通過。
+完成後照 SPEC.md 第 9 節「使用者行為模擬驗收」＋第 10 節「安裝過程驗證」成對逐項實跑：模擬第一次拿到系統的使用者，把每個流程從頭點到尾，逐項記錄 PASS／FAIL；卡住或結果不符就是缺口，不要腦補通過。
 
 ## GUI 設計規格（照此實作，不要自由發揮配色）
 
@@ -39,8 +41,8 @@
 ## 裝置型號下拉選單
 
 新增／編輯錢包與類別時，「裝置」欄位用分組下拉選單（optgroup），把已知市售品牌盡量全列，不要自由打字；清單最後一項固定是「Others（自填）」，選到它才出現文字輸入框。清單（2026 年現行陣容）：
-【Ledger】Stax、Flex、Nano Gen5、Nano X、Nano S Plus、Nano S（舊款）
-【Trezor】Safe 7、Safe 5、Safe 3、Model T（舊款）、Model One（舊款）
+【Ledger】Ledger Stax、Ledger Flex、Ledger Nano Gen5、Ledger Nano X、Ledger Nano S Plus、Ledger Nano S（舊款）
+【Trezor】Trezor Safe 7、Trezor Safe 5、Trezor Safe 3、Trezor Model T（舊款）、Trezor Model One（舊款）
 【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、SecuX W20、OneKey Pro、OneKey Classic、Cypherock X1、BitBox02 Nova、BitBox02、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、Blockstream Jade（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、CoolWallet S、KeepKey、D'CENT Biometric、Foundation Passport、Arculus、Bitkey、imKey Pro、BC Vault、Ballet Real
 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App、Zerion、Tonkeeper、Leather、Jupiter Wallet、Enkrypt、Taho、Frame
 【交易所】Kraken、Binance、Coinbase、OKX、Bybit、Bitget、KuCoin、Gate.io、MEXC、HTX、Bitstamp、Gemini、Crypto.com、Bitfinex、Upbit、MAX、BitoPro、ACE
@@ -54,5 +56,3 @@
   ・品牌名本身就是 hyperlink 連到 https://ccie11440.github.io/taipei-trails-podcast/ ——**畫面上只顯示品牌名「跟著C爸走步道」，絕對不要把 URL 原文印出來**
   ・廣告字要小：約 12–13px、次要色，不要搶主內容的視覺
 
-## 驗收方式
-建好後逐項確認：圓餅圖比例加總 100%、能新增一個類別並在底下新增一個地址、錯誤格式地址會被擋下、分享模式遮蔽生效、全站沒有任何私鑰／助記詞輸入欄位、頁尾品牌列有 logo 圖＋品牌名＋可點官網連結。
