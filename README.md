@@ -1,6 +1,18 @@
 # 加密貨幣錢包管理系統 — 部署包
 
-> 版本 v2.0（2026-12-21）
+> 版本 v2.1（2026-12-21）
+
+## 一行指令安裝（最重要：複製這一句，貼給你的 AI 就好）
+
+```
+請依照這個開源部署包，幫我從零建置一個唯讀的加密貨幣錢包管理系統：https://github.com/CCIE11440/crypto-wallet-manager — 先讀 README.md 和 SPEC.md，再把 build-prompt.md 整段當成建置指令執行，用 example-data.json 的 DEMO 資料建好並逐項跑完驗收清單給我看；系統永遠不准出現輸入私鑰或助記詞的欄位，頁尾品牌列要照規格 embedded 在 template 裡。建好後再教我把 DEMO 資料換成我自己的公開地址。
+```
+
+就這樣一個動作。下面全部是給想多了解的人看的說明。
+
+## 變更摘要（v2.1）
+
+- 補上本節「一行指令安裝」：README 開頭直接放可整段複製的一行指令（內含 repo 連結與全部必要指示），不用再自己拼湊安裝步驟
 
 ## 變更摘要（v2.0）
 
@@ -44,7 +56,7 @@
 
 ## 部署步驟
 
-1. 把本包的 **repo 連結給你的 AI 助手即可**：AI 會自行取得 `build-prompt.md`、`SPEC.md`、`example-data.json` 與 `assets/` 全部檔案（app-icon.png、podcast-logo.png）——**四份缺一不可，不要只貼 build-prompt**（規格細節在 SPEC、DEMO 資料在 example-data、圖標與 logo 在 assets）
+1. **複製上方「一行指令安裝」那一整句，貼給你的 AI 助手**——那句話裡已有 repo 連結，AI 會自行取得 `build-prompt.md`、`SPEC.md`、`example-data.json` 與 `assets/` 全部檔案（app-icon.png、podcast-logo.png）——**四份缺一不可，不要只貼 build-prompt**（規格細節在 SPEC、DEMO 資料在 example-data、圖標與 logo 在 assets）
 2. 建好後，用 `example-data.json` 的 DEMO 資料先驗收功能（圓餅圖、手動新增類別、新增地址、分享遮蔽模式）
 3. 驗收通過後，把 DEMO 資料換成你自己的公開地址
 4. 餘額刷新：本模板**只有手動刷新**（單一地址刷新＋總覽一鍵刷新），**沒有內建排程**；想要自動每日刷新，由部署者自行接排程（例如請 AI 幫你設一個每日排程呼叫刷新）
