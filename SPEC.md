@@ -10,7 +10,7 @@
 
 1. **唯讀**：系統只接受公開地址（watch-only），永不要求、永不儲存私鑰、助記詞、Keystore 或任何簽名能力
 2. 所有「轉帳／撤銷／簽名」動作一律不在系統內執行，只提供查核結果與外部工具連結，動作由使用者在自己的錢包簽名
-3. 分享截圖模式開啟時，地址（只留頭尾或全遮）、餘額、金額、NFT 編號一律遮蔽，且此模式不持久化（重整後回到關閉）
+3. 分享截圖模式開啟時，地址（只留頭尾或全遮）、餘額、金額、txid、NFT 編號一律遮蔽，編輯表單內的數值也要遮蔽或停用編輯，且此模式不持久化（重整後回到關閉）；遮蔽範圍的完整定義見 4.7
 4. 範例與預設資料一律使用 DEMO 假資料，不預置任何真實地址
 
 ## 3. 資料模型
@@ -26,6 +26,9 @@
 ### 4.1 總覽
 - 全資產總額（USD 與使用者選定法幣）
 - **全資產圓餅圖（雙圖並列）**：固定同時顯示兩張圖——「依類別」與「依鏈」——並排或上下緊湊排列，不做單圖切換；每塊顯示名稱、金額、百分比，兩張圖各自加總 100%；小於 1% 合併為「其他」
+- **依鏈圖的桶（不要寫死）**：「依鏈」圖的桶＝資料中實際出現的每條鏈各一桶（BTC／ETH／SOL／BNB……以資料為準，有幾條鏈就幾桶）＋一個「交易所法幣」桶（全部交易所帳戶換算後合計）；不得寫死只有 BTC／ETH／SOL 三桶
+- **法幣換算匯率（定案）**：交易所帳戶的 TWD 金額一律以**固定常數 32 TWD/USD** 換算成 USD 計入總額；常數集中定義於一處（例如設定常數 `TWD_USD_RATE = 32`），部署者可自行修改；全站只用這一個匯率，確保總額基準唯一、不同建置結果可互相勾稽
+- **勾稽規則（定案）**：每個錢包的 `usdValue`＝原生幣估值＋其代幣 `usdValue` 合計；全資產總額＝全部錢包 `usdValue`＋全部交易所帳戶金額（依法幣換算後）合計。總覽、圓餅圖與各小計一律照此勾稽，不得另行估算或重複計算
 - 各類別小計列表
 
 ### 4.2 類別分頁
@@ -51,13 +54,16 @@
 ### 4.5 Revoke 分頁
 - 唯讀列出各 ETH 地址的授權與風險總覽，提供 revoke.cash 連結供使用者自行前往簽名撤銷
 - 系統不代為撤銷
+- **資料來源交代**：本模板的授權清單是**手動維護的資料**（由 example-data.json 種入），不是自動掃描產生；部署者可自行接 revoke.cash 等來源自動更新
 
 ### 4.6 資安情報分頁
 - 條列資安事件（標題、日期、等級、來源連結、與監控地址的關聯註記）
-- 可由排程或手動更新
+- **資料來源交代**：本模板的資安情報是**手動維護的資料**（由 example-data.json 種入），不是自動抓取；部署者可自行接情報來源或排程更新
 
 ### 4.7 分享截圖模式
-- 開關一切換，全站遮蔽地址、餘額、金額、NFT 編號；預設關閉、不持久化
+- 開關一切換，全站遮蔽**金額、地址、txid、餘額**（NFT 編號比照遮蔽）；預設關閉、不持久化
+- **遮蔽範圍定義**：百分比與類別／幣種名稱依設計保持可見（分享圖的資訊價值就在比例）；遮蔽的是數值本身與可識別的識別碼
+- **編輯表單也要遮**：分享模式開啟時，編輯表單內的數值同樣必須遮蔽（或停用編輯），不得在表單裡露出真實值
 
 ## 5. GUI 設計規格（定版 v1.4，照此實作、不要自由發揮配色）
 
@@ -69,10 +75,11 @@
 - **圓餅圖**：標準多色色票即可；圖例緊貼圖表、名稱＋百分比＋金額對齊呈現；兩張圖（依類別／依鏈）並排或上下緊湊排列。
 - **分頁與按鈕**：分頁籤簡潔（選中態底線或填色），按鈕小而明確、圓角小；表單欄位全寬、標籤在上方。
 - **手機版**：單欄緊湊排列，資訊不縮小到看不清；頁尾品牌列置中完整顯示（規格見第 6 節）。
+- **App 圖標（Space 圖標）**：建置出的應用圖標必須使用本包 `assets/app-icon.png`（盾牌＋鎖，象徵資產安全），禁止使用紫色錢包、法幣現金／皮夾風格的圖標。注意：app-icon 與頁尾品牌 logo（`assets/podcast-logo.png`，第 6 節）是兩張不同的圖，不可混用。
 
 ## 6. 品牌頁尾（標準欄位，可換部署者品牌、不可省略）
 
-頁尾固定一列「內建官網廣告」：**logo 圖＋品牌名 hyperlink 一組**（二者缺一不可、不可只放文字）。品牌列必須 **embedded 在版型模板（template）中寫死**，每一頁自動帶上，不得做成資料欄位或可刪除的設定項。呈現規格：
+頁尾固定一列「內建官網廣告」：**logo 圖＋品牌名 hyperlink 一組**（二者缺一不可、不可只放文字）。品牌列必須 **embedded 在版型模板（template）中寫死**，每一頁自動帶上，不得做成資料欄位或可刪除的設定項。**logo 圖與品牌名必須整組包在同一個 `<a>` 連結內**——點 logo 圖或點品牌名都要連到官網；只有文字可點、logo 點了沒反應，不算合格。呈現規格：
 
 - logo 圖使用本包 `assets/podcast-logo.png`（節目 logo 青綠白天版），頁尾顯示高度約 24–28px
 - **品牌名本身就是 hyperlink**，連到官網；**頁面不得顯示 URL 原文**（不要把 https://… 印出來）
@@ -94,7 +101,7 @@
 
 - 【Ledger】Ledger Stax、Ledger Flex、Ledger Nano Gen5、Ledger Nano X、Ledger Nano S Plus、Ledger Nano S（舊款）
 - 【Trezor】Trezor Safe 7、Trezor Safe 5、Trezor Safe 3、Trezor Model T（舊款）、Trezor Model One（舊款）
-- 【其他硬體錢包】SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、SecuX W20、OneKey Pro、OneKey Classic、Cypherock X1、BitBox02 Nova、BitBox02、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、Blockstream Jade（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、CoolWallet S、KeepKey、D'CENT Biometric、Foundation Passport、Arculus、Bitkey、imKey Pro、BC Vault、Ballet Real
+- 【其他硬體錢包】（共 29 項）SafePal S1 Pro、SafePal X1、Keystone 3 Pro、Tangem Wallet、Tangem Ring、ELLIPAL Titan 2.0、SecuX V20、SecuX W20、OneKey Pro、OneKey Classic、Cypherock X1、BitBox02 Nova、BitBox02、COLDCARD Q（Bitcoin 專用）、COLDCARD Mk5（Bitcoin 專用）、Blockstream Jade Plus（Bitcoin 專用）、Blockstream Jade（Bitcoin 專用）、NGRAVE ZERO、GridPlus Lattice1、CoolWallet Pro、CoolWallet S、KeepKey、D'CENT Biometric、Foundation Passport、Arculus、Bitkey、imKey Pro、BC Vault、Ballet Real
 - 【軟體錢包】MetaMask、Phantom、Xverse、Rabby、Trust Wallet、Coinbase Wallet、Rainbow、Uniswap Wallet、OKX Wallet、Backpack、Solflare、Exodus、Electrum、Sparrow Wallet、BlueWallet、Keplr、SafePal App、Zerion、Tonkeeper、Leather、Jupiter Wallet、Enkrypt、Taho、Frame
 - 【交易所】Kraken、Binance、Coinbase、OKX、Bybit、Bitget、KuCoin、Gate.io、MEXC、HTX、Bitstamp、Gemini、Crypto.com、Bitfinex、Upbit、MAX、BitoPro、ACE
 - 【其他】Others（自填）
@@ -105,14 +112,14 @@
 
 驗收不准只看畫面有沒有出現，要「模擬真實使用者行為」逐項實跑：像一個第一次拿到系統的人，把下面每條流程從頭點到尾，記錄每步實際看到的結果，逐項 PASS／FAIL。任一步卡住、結果不符或需要猜，就是缺口，寫進缺口清單，不要自己腦補通過。
 
-1. 第一次打開：總覽載入完成、兩張圓餅圖出現、百分比加總 100%、頁尾有 logo 圖＋品牌名 hyperlink（點下去會連到官網）
+1. 第一次打開：總覽載入完成、兩張圓餅圖出現、百分比加總 100%、頁尾有 logo 圖＋品牌名 hyperlink（logo 圖與品牌名整組包在同一個連結內，點 logo 或點品牌名都會連到官網）
 2. 新增錢包類別：填名稱、裝置下拉選「Ledger Stax」存檔 → 總覽出現新類別、圓餅圖多一塊
 3. 在新類別新增地址：貼合法 BTC 地址成功；故意貼錯誤格式 → 被擋下並看得到原因
 4. 新增時裝置選「Others（自填）」打一個清單外品牌 → 儲存成功；再打開編輯 → 自動歸 Others 且原字串還在
 5. 類別改名 → 分頁標題與圓餅圖圖例同步變；刪除還有地址的類別 → 照規格被擋或地址移至未分類
 6. 編輯代幣持倉與交易所金額 → 總覽總額與圓餅圖即時重算、數字對得起來
 7. 按重新整理 → DEMO 模式下只更新查核時間、DEMO 餘額不被鏈上真實值覆寫、也不跳資產變化警報（換成真實地址後才驗真正的餘額更新與 USD 重算）；模擬單一地址查詢失敗 → 其他地址照常顯示且有提示
-8. 開分享截圖模式 → 地址、金額、NFT 編號全遮蔽；關掉恢復；重新整理頁面後預設為關閉
+8. 開分享截圖模式 → 地址、金額、txid、NFT 編號全遮蔽（百分比與類別／幣種名稱保持可見）；隨便打開一個編輯表單，裡面的數值也看不到真實值（被遮蔽或不可編輯）；關掉恢復；重新整理頁面後預設為關閉
 9. Revoke 分頁：看得到授權清單與風險等級、revoke.cash 連結點得開；全站找不到任何私鑰／助記詞輸入欄位
 10. 用手機尺寸把第 2–4 步再走一遍 → 不破版、按鈕點得到、下拉選單滾得動
 
